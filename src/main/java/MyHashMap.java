@@ -62,4 +62,28 @@ public class MyHashMap<K, V> {
 
         return null;
     }
+
+    public V remove(K key) {
+        int index = getIndex(key);
+        Node<K, V> current = buckets[index];
+        Node<K, V> prev = null;
+
+        while (current != null) {
+            if ((key == null && current.key == null) ||
+                    (key != null && key.equals(current.key))) {
+
+                if (prev == null) {
+                    buckets[index] = current.next;
+                } else {
+                    prev.next = current.next;
+                }
+                size--;
+                return current.value;
+            }
+            prev = current;
+            current = current.next;
+        }
+
+        return null;
+    }
 }
