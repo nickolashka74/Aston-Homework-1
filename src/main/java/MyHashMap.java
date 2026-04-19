@@ -47,4 +47,19 @@ public class MyHashMap<K, V> {
         current.next = new Node<>(key, value);
         size++;
     }
+
+    public V get(K key) {
+        int index = getIndex(key);
+        Node<K, V> current = buckets[index];
+
+        while (current != null) {
+            if ((key == null && current.key == null) ||
+                    (key != null && key.equals(current.key))) {
+                return current.value;
+            }
+            current = current.next;
+        }
+
+        return null;
+    }
 }
